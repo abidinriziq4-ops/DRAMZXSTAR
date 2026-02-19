@@ -1,16 +1,47 @@
-let dramas = [];
-function register(){const u=document.getElementById("newUser").value,p=document.getElementById("newPass").value;localStorage.setItem(u,p);alert("Berhasil daftar!");window.location="login.html";}
-function login(){const u=document.getElementById("username").value,p=document.getElementById("password").value;if(localStorage.getItem(u)===p){localStorage.setItem("loggedIn",u);window.location="index.html";}else alert("Login gagal!");}
-function checkLogin(){if(!localStorage.getItem("loggedIn"))window.location="login.html";}
-function logout(){localStorage.removeItem("loggedIn");window.location="login.html";}
-function goHome(){window.location="index.html";}
-async function fetchDramas(){const r=await fetch("dramas.json");dramas=await r.json();loadDramas();}
-function loadDramas(){const c=document.getElementById("dramaList");c.innerHTML="";dramas.forEach(d=>{c.innerHTML+=`<div class="card"><img src="${d.img}"><h3>${d.title}</h3><button onclick="openDetail(${d.id})">Tonton</button><button onclick="saveDrama(${d.id})">Simpan</button></div>`;});}
-function searchDrama(){const k=document.getElementById("search").value.toLowerCase(),f=dramas.filter(d=>d.title.toLowerCase().includes(k)),c=document.getElementById("dramaList");c.innerHTML="";f.forEach(d=>{c.innerHTML+=`<div class="card"><img src="${d.img}"><h3>${d.title}</h3><button onclick="openDetail(${d.id})">Tonton</button><button onclick="saveDrama(${d.id})">Simpan</button></div>`;});}
-function openDetail(id){localStorage.setItem("selectedDrama",id);window.location="detail.html";}
-function loadDetail(){const id=localStorage.getItem("selectedDrama");fetch("dramas.json").then(r=>r.json()).then(d=>{const drama=d.find(x=>x.id==id);document.getElementById("title").innerText=drama.title;document.getElementById("player").src=drama.video;});}
-function loadComments(){const id=localStorage.getItem("selectedDrama"),c=JSON.parse(localStorage.getItem("comments_"+id))||[],l=document.getElementById("commentList");l.innerHTML="";c.forEach(x=>{l.innerHTML+=`<div class="comment"><strong>${x.user}</strong><p>${x.text}</p></div>`;});}
-function addComment(){const id=localStorage.getItem("selectedDrama"),u=localStorage.getItem("loggedIn"),t=document.getElementById("commentInput").value;if(!t)return alert("Komentar kosong!");let c=JSON.parse(localStorage.getItem("comments_"+id))||[];c.push({user:u,text:t});localStorage.setItem("comments_"+id,JSON.stringify(c));document.getElementById("commentInput").value="";loadComments();}
-function saveDrama(id){const u=localStorage.getItem("loggedIn");let s=JSON.parse(localStorage.getItem("saved_"+u))||[];if(!s.includes(id)){s.push(id);localStorage.setItem("saved_"+u,JSON.stringify(s));alert("Drama disimpan!");}}
-function loadSaved(){const u=localStorage.getItem("loggedIn"),s=JSON.parse(localStorage.getItem("saved_"+u))||[];fetch("dramas.json").then(r=>r.json()).then(d=>{const f=d.filter(x=>s.includes(x.id)),c=document.getElementById("savedList");c.innerHTML="";if(f.length===0){c.innerHTML="<p>Belum ada drama disimpan.</p>";return;}f.forEach(x=>{c.innerHTML+=`<div class="card"><img src="${x.img}"><h3>${x.title}</h3><button onclick="openDetail(${x.id})">Tonton</button><button onclick="removeSaved(${x.id})">Hapus</button></div>`;});});}
-function removeSaved(id){const u=localStorage.getItem("loggedIn");let s=JSON.parse(localStorage.getItem("saved_"+u))||[];s=s.filter(x=>x!==id);localStorage.setItem("saved_"+u,JSON.stringify(s));loadSaved();}
+// Load semua drama
+fetch('dramas.json')
+  .then(response => response.json())
+  .then(data => {
+    displayDramas(data);         // semua drama
+    displayRecommendations(data); // rekomendasi
+  });
+
+// Fungsi tampilkan semua drama
+function displayDramas(dramas) {
+    const container = document.getElementById('all-dramas');
+    container.innerHTML = '';
+    dramas.forEach(d => {
+        container.innerHTML += `
+            <div class="drama">
+                <h3>${d.title}</h3>
+                <p>${d.description}</p>
+                <a href="${d.video}" target="_blank">Tonton</a>
+            </div>
+        `;
+    });
+}
+
+// Fungsi tampilkan rekomendasi
+function displayRecommendations(dramas) {
+    const container = document.getElementById('recommended');
+    container.innerHTML = '';
+    dramas.filter(d => d.recommend).forEach(d => {
+        container.innerHTML += `
+            <div class="drama">
+                <h4>${d.title}</h4>
+                <p>${d.description}</p>
+                <a href="${d.video}" target="_blank">Tonton</a>
+            </div>
+        `;
+    });
+}
+
+// Fungsi pencarian drama
+function searchDrama(keyword) {
+    fetch('dramas.json')
+      .then(res => res.json())
+      .then(data => {
+          const results = data.filter(d => d.title.toLowerCase().includes(keyword.toLowerCase()));
+          displayDramas(results);
+      });
+}

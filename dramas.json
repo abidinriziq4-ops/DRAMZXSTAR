@@ -1,4 +1,16 @@
 [
-  {"id":1,"title":"Love in Seoul","img":"https://via.placeholder.com/300x400","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"},
-  {"id":2,"title":"Hidden Heart","img":"https://via.placeholder.com/300x400","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"}
+  {
+    "id": 1,
+    "title": "Cinta di Musim Hujan",
+    "description": "Drama romantis tentang cinta pertama.",
+    "video": "https://www.example.com/video1.mp4",
+    "recommend": true
+  },
+  {
+    "id": 2,
+    "title": "Misteri Kota Tua",
+    "description": "Drama misteri penuh teka-teki.",
+    "video": "https://www.example.com/video2.mp4",
+    "recommend": false
+  }
 ]
