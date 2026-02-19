@@ -1,16 +1,4 @@
 [
-  {
-    "id": 1,
-    "title": "Cinta di Musim Hujan",
-    "description": "Drama romantis tentang cinta pertama.",
-    "video": "https://www.example.com/video1.mp4",
-    "recommend": true
-  },
-  {
-    "id": 2,
-    "title": "Misteri Kota Tua",
-    "description": "Drama misteri penuh teka-teki.",
-    "video": "https://www.example.com/video2.mp4",
-    "recommend": false
-  }
+  {"id":1,"title":"Love Secret","thumb":"https://i.imgur.com/8Km9tLL.jpg","video":"https://www.w3schools.com/html/mov_bbb.mp4","date":"2026-02-15"},
+  {"id":2,"title":"Mystery Night","thumb":"https://i.imgur.com/3fJ1P48.jpg","video":"https://www.w3schools.com/html/movie.mp4","date":"2026-02-18"}
 ]
